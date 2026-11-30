@@ -1,0 +1,80 @@
+(() => {
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[char]));
+  }
+
+  function render(reviews) {
+    const grid = document.getElementById('reviewsGrid');
+    if (!grid) return;
+    if (!reviews || reviews.length === 0) {
+      grid.innerHTML = '<div class="empty-state"><span>💬</span><h3>Пока нет отзывов</h3><p>Станьте первым, кто поделится впечатлениями!</p></div>';
+      return;
+    }
+    grid.innerHTML = reviews.map((review) => {
+      const rating = Math.max(1, Math.min(5, Math.trunc(Number(review.rating) || 5)));
+      let date = '';
+      try {
+        const raw = review.createdAt?.toDate ? review.createdAt.toDate() : (review.createdAt ? new Date(review.createdAt) : null);
+        if (raw && !Number.isNaN(raw.getTime())) date = raw.toLocaleDateString('ru-RU');
+      } catch (error) {
+        date = '';
+      }
+      return `<article class="review-card">
+        <div class="review-stars" aria-label="Оценка ${rating} из 5">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</div>
+        <p class="review-text">${escapeHtml(review.text || '')}</p>
+        <div class="review-meta"><span class="review-author">${escapeHtml(review.name || 'Гость')}</span><span class="review-date">${escapeHtml(date)}</span></div>
+      </article>`;
+    }).join('');
+    if (window.AOS) window.AOS.refresh();
+  }
+
+  async function load() {
+    if (!document.getElementById('reviewsGrid')) return;
+    try {
+      render(await window.DBService.getReviews());
+    } catch (error) {
+      console.warn('[Едоварня] Отзывы недоступны:', error);
+      render([]);
+    }
+  }
+
+  function init() {
+    const form = document.getElementById('reviewForm');
+    if (!form) return;
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const user = window.Auth.getCurrentUser();
+      if (!user) {
+        window.Auth.open('Сначала войдите в аккаунт.');
+        return;
+      }
+      const values = Object.fromEntries(new FormData(form).entries());
+      const submit = document.getElementById('submitReviewBtn');
+      if (!submit) return;
+      submit.disabled = true;
+      submit.textContent = 'Публикуем…';
+      window.SiteUI.setMessage('reviewError', '');
+      try {
+        await window.DBService.createReview({
+          uid: user.uid,
+          name: user.profile?.firstName || user.displayName || user.email?.split('@')[0] || 'Пользователь',
+          rating: Number(values.rating),
+          text: String(values.text || '').trim()
+        });
+        form.reset();
+        window.SiteUI.showToast('Спасибо за ваш отзыв!');
+        await load();
+      } catch (error) {
+        console.error('[Едоварня] Не удалось сохранить отзыв:', error);
+        window.SiteUI.setMessage('reviewError', error.message || 'Не удалось сохранить отзыв. Проверьте правила Firestore.');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Опубликовать отзыв';
+      }
+    });
+  }
+
+  window.Reviews = { init, load, render };
+})();

@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+npm-debug.log
+.DS_Store
+.vscode
+.idea
+coverage
+playwright-report
+test-results
+deploy_result

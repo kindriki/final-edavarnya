@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Отзывы гостей Едоварни. Поделитесь впечатлениями о блюдах и доставке русской кухни.">
+  <title>Отзывы — Едоварня</title>
+  <!-- SITE_HEAD -->
+</head>
+<body data-page="reviews">
+  <!-- SITE_HEADER -->
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <span class="page-kicker">Мнения гостей</span>
+        <h1 class="page-title">Что о нас говорят</h1>
+        <p class="page-lead">Ваши впечатления помогают нам становиться лучше. Здесь публикуются отзывы гостей, а авторизованные пользователи могут оставить свой.</p>
+      </div>
+    </section>
+    <section class="reviews-section" aria-labelledby="reviewsTitle">
+      <div class="page-container">
+        <h2 class="section-title" id="reviewsTitle">Отзывы наших гостей</h2>
+        <div class="reviews-grid" id="reviewsGrid" aria-live="polite">
+          <p style="text-align:center;width:100%">Загрузка отзывов...</p>
+        </div>
+        <div class="review-form-wrap" data-aos="fade-up">
+          <h3>Оставить отзыв</h3>
+          <p class="form-note" id="reviewAuthNote">Войдите или зарегистрируйтесь, чтобы оставить отзыв.</p>
+          <form id="reviewForm" class="review-form">
+            <label>Оценка
+              <select name="rating" required>
+                <option value="5">★★★★★ — Отлично</option>
+                <option value="4">★★★★☆ — Хорошо</option>
+                <option value="3">★★★☆☆ — Нормально</option>
+                <option value="2">★★☆☆☆ — Плохо</option>
+                <option value="1">★☆☆☆☆ — Очень плохо</option>
+              </select>
+            </label>
+            <label>Ваш отзыв
+              <textarea name="text" required minlength="5" maxlength="1000" placeholder="Расскажите, что вам понравилось..." rows="4"></textarea>
+            </label>
+            <div id="reviewError" class="error-message" role="alert" hidden></div>
+            <button class="btn-primary" type="submit" id="submitReviewBtn" disabled>Опубликовать отзыв</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- SITE_FOOTER -->
+  <!-- SITE_MODALS -->
+  <!-- SITE_SCRIPTS -->
+</body>
+</html>

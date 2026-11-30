@@ -1,0 +1,103 @@
+<div class="modal-overlay" id="authModal" aria-hidden="true">
+  <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-header">
+      <h2 id="authTitle">Личный кабинет</h2>
+      <button class="close-btn" id="closeAuthBtn" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Авторизация">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Вход</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Регистрация</button>
+      </div>
+      <form id="authForm" class="auth-form">
+        <label id="authNameWrap" hidden>Имя
+          <input name="firstName" autocomplete="given-name" maxlength="80" placeholder="Иван">
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@example.com">
+        </label>
+        <label>Пароль
+          <input name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="100" placeholder="Минимум 6 символов">
+        </label>
+        <label id="authPhoneWrap" hidden>Телефон
+          <input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+7 900 000-00-00">
+        </label>
+        <div id="authError" class="error-message" role="alert" hidden></div>
+        <button class="btn-primary auth-submit" type="submit" id="authSubmitBtn">Войти</button>
+        <button class="text-button" type="button" id="forgotPasswordBtn">Забыли пароль?</button>
+      </form>
+      <div class="account-actions" id="accountActions" hidden>
+        <p id="accountEmail"></p>
+        <button class="btn-secondary" id="signOutBtn" type="button">Выйти из аккаунта</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cartModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-header">
+      <h2 id="cartTitle">🛒 Корзина</h2>
+      <button class="close-btn" id="closeCartBtn" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body" id="cartItemsContainer"><div class="empty-cart">Ваша корзина пуста 😔</div></div>
+    <div class="modal-footer" id="cartFooter" style="display:none">
+      <div id="cartSummary" class="cart-summary-details"></div>
+      <button class="btn-primary checkout-btn" id="checkoutBtn" type="button">Оформить заказ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay checkout-modal" id="checkoutModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-header">
+      <h2 id="checkoutTitle">Оформление заказа</h2>
+      <button class="close-btn" id="closeCheckoutBtn" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div class="modal-body">
+      <form class="checkout-form" id="checkoutForm">
+        <label>Имя
+          <input name="firstName" autocomplete="given-name" required maxlength="80" placeholder="Иван">
+        </label>
+        <label>Телефон
+          <input name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+7 900 000-00-00">
+        </label>
+        <label>Город
+          <input name="city" required maxlength="100" value="Москва">
+        </label>
+        <label>Улица
+          <input name="street" required maxlength="150" placeholder="ул. Пятницкая">
+        </label>
+        <label>Дом / корпус
+          <input name="building" required maxlength="40" placeholder="15">
+        </label>
+        <label>Квартира (необязательно)
+          <input name="apartment" maxlength="40" placeholder="42">
+        </label>
+        <label>Подъезд (необязательно)
+          <input name="entrance" maxlength="20" placeholder="2">
+        </label>
+        <label>Этаж (необязательно)
+          <input name="floor" maxlength="20" placeholder="3">
+        </label>
+        <label>Комментарий курьеру (необязательно)
+          <textarea name="comment" maxlength="500" placeholder="Код домофона, ориентиры и т. п."></textarea>
+        </label>
+        <label>Оплата
+          <select name="paymentMethod" required>
+            <option value="cash">Наличными курьеру</option>
+            <option value="card_on_delivery">Картой курьеру</option>
+          </select>
+        </label>
+        <p class="checkout-hint">Это учебный вариант: онлайн-оплата не подключена. Оплата производится при получении.</p>
+        <div id="checkoutError" class="error-message" role="alert" hidden></div>
+        <div class="checkout-actions">
+          <button class="btn-secondary" id="cancelCheckoutBtn" type="button">Назад</button>
+          <button class="btn-primary" id="submitOrderBtn" type="submit">Подтвердить заказ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Товар добавлен в корзину</div>

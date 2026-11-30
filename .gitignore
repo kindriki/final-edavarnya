@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+/dist/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Test and coverage output
+coverage/
+playwright-report/
+test-results/
+
+# Local deployment artifacts
+/deploy_result/**
+!/deploy_result/README.md
+!/deploy_result/.gitkeep

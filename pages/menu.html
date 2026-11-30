@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Меню Едоварни: блюда русской кухни, поиск, категории и удобный заказ с доставкой.">
+  <title>Меню — Едоварня</title>
+  <!-- SITE_HEAD -->
+</head>
+<body data-page="menu">
+  <!-- SITE_HEADER -->
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <span class="page-kicker">Готовим с душой</span>
+        <h1 class="page-title">Наше меню</h1>
+        <p class="page-lead">Выберите блюда, которые хочется попробовать сегодня. Ищите по названию, сортируйте по цене и добавляйте понравившееся в корзину.</p>
+      </div>
+    </section>
+    <section class="menu-section page-container" id="menu" aria-label="Каталог блюд">
+      <div class="menu-tools" data-aos="fade-up">
+        <label class="search-box" for="menuSearch">
+          <span aria-hidden="true">⌕</span>
+          <input id="menuSearch" type="search" placeholder="Найти блюдо..." autocomplete="off">
+          <button id="clearSearchBtn" type="button" aria-label="Очистить поиск">×</button>
+        </label>
+        <button class="favorites-filter" id="favoritesFilterBtn" type="button" aria-pressed="false">♡ Избранное <span id="favoritesCount">0</span></button>
+        <select id="sortMenu" aria-label="Сортировка меню">
+          <option value="default">Сначала популярное</option>
+          <option value="price-asc">Сначала дешевле</option>
+          <option value="price-desc">Сначала дороже</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+      <div class="filters" id="filtersContainer" data-aos="fade-up" aria-label="Категории блюд"></div>
+      <div class="grid" id="menuGrid" aria-live="polite">
+        <p style="text-align:center;width:100%">Загрузка меню...</p>
+      </div>
+    </section>
+  </main>
+  <!-- SITE_FOOTER -->
+  <!-- SITE_MODALS -->
+  <!-- SITE_SCRIPTS -->
+</body>
+</html>

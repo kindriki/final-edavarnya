@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Условия доставки и оплаты заказов Едоварни. Сроки, стоимость доставки и минимальная сумма заказа.">
+  <title>Доставка и оплата — Едоварня</title>
+  <!-- SITE_HEAD -->
+</head>
+<body data-page="delivery">
+  <!-- SITE_HEADER -->
+  <main class="page-main">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <span class="page-kicker">Всё прозрачно</span>
+        <h1 class="page-title">Доставка и оплата</h1>
+        <p class="page-lead">Собрали основные условия заказа в одном месте. Итоговая стоимость и пороги доставки берутся из настроек проекта.</p>
+      </div>
+    </section>
+    <section class="content-section page-container">
+      <div class="mx-auto max-w-3xl text-center">
+        <h2 class="content-heading">Когда ждать заказ?</h2>
+        <p class="content-copy">Ориентировочное время доставки — 45–60 минут. Фактическое время может зависеть от загруженности кухни и дорожной обстановки.</p>
+      </div>
+      <div class="delivery-price-grid">
+        <article class="delivery-price-card">
+          <span>Стоимость доставки</span>
+          <strong data-setting="deliveryCost">199 ₽</strong>
+        </article>
+        <article class="delivery-price-card">
+          <span>Бесплатная доставка от</span>
+          <strong data-setting="freeDeliveryThreshold">1 500 ₽</strong>
+        </article>
+        <article class="delivery-price-card">
+          <span>Минимальная сумма товаров</span>
+          <strong data-setting="minOrderAmount">500 ₽</strong>
+        </article>
+      </div>
+      <div class="notice-panel">Точные значения загружаются из Firestore (коллекция <strong>settings</strong>, документ <strong>app_config</strong>). Если настройки недоступны, используются значения по умолчанию, указанные в проекте.</div>
+    </section>
+    <section class="content-section content-section--soft">
+      <div class="page-container">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="content-heading">Как оформить заказ</h2>
+          <p class="content-copy">Всего три шага — и блюдо отправится к вам.</p>
+        </div>
+        <div class="delivery-steps">
+          <article class="delivery-step"><div><h3>Выберите блюда</h3><p>Откройте меню, воспользуйтесь поиском и добавьте нужные позиции в корзину.</p></div></article>
+          <article class="delivery-step"><div><h3>Укажите адрес</h3><p>Для оформления заказа войдите в аккаунт и заполните контактные данные и адрес доставки.</p></div></article>
+          <article class="delivery-step"><div><h3>Получите заказ</h3><p>Оплата в учебной версии производится при получении: наличными или картой курьеру.</p></div></article>
+        </div>
+        <div class="content-actions justify-center">
+          <a class="btn-primary" href="/pages/menu.html">Выбрать блюда</a>
+          <a class="btn-secondary-link" href="/pages/contacts.html">Задать вопрос</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- SITE_FOOTER -->
+  <!-- SITE_MODALS -->
+  <!-- SITE_SCRIPTS -->
+</body>
+</html>
