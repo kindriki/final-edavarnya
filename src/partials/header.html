@@ -1,24 +1,24 @@
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-logo" href="/" aria-label="Едоварня — главная страница">
-      <span class="site-logo-mark" aria-hidden="true">Е</span>
+<header class="site-header sticky top-0 z-50 border-b border-line/90 bg-cream/95 px-5 text-ink shadow-card backdrop-blur-md sm:px-7 lg:px-10">
+  <div class="mx-auto flex min-h-20 max-w-page flex-wrap items-center justify-between gap-3 py-3 lg:flex-nowrap">
+    <a class="mr-auto inline-flex shrink-0 items-center gap-2.5 text-2xl font-black tracking-tight text-brand-dark" href="/" aria-label="Едоварня — главная страница">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-dark text-lg text-white shadow-md" aria-hidden="true">Е</span>
       <span>Едоварня</span>
     </a>
 
-    <nav class="site-nav" aria-label="Основная навигация">
-      <a href="/" data-nav="home">Главная</a>
-      <a href="/pages/menu.html" data-nav="menu">Меню</a>
-      <a href="/pages/delivery.html" data-nav="delivery">Доставка</a>
-      <a href="/pages/about.html" data-nav="about">О нас</a>
-      <a href="/pages/reviews.html" data-nav="reviews">Отзывы</a>
-      <a href="/pages/contacts.html" data-nav="contacts">Контакты</a>
+    <nav class="order-3 flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-1 lg:order-none lg:w-auto lg:gap-x-5" aria-label="Основная навигация">
+      <a class="relative py-2 text-[0.82rem] font-bold text-ink transition-colors hover:text-brand after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all hover:after:w-full aria-[current=page]:text-brand aria-[current=page]:after:w-full" href="/" data-nav="home">Главная</a>
+      <a class="relative py-2 text-[0.82rem] font-bold text-ink transition-colors hover:text-brand after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all hover:after:w-full aria-[current=page]:text-brand aria-[current=page]:after:w-full" href="/pages/menu.html" data-nav="menu">Меню</a>
+      <a class="relative py-2 text-[0.82rem] font-bold text-ink transition-colors hover:text-brand after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all hover:after:w-full aria-[current=page]:text-brand aria-[current=page]:after:w-full" href="/pages/delivery.html" data-nav="delivery">Доставка</a>
+      <a class="relative py-2 text-[0.82rem] font-bold text-ink transition-colors hover:text-brand after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all hover:after:w-full aria-[current=page]:text-brand aria-[current=page]:after:w-full" href="/pages/about.html" data-nav="about">О нас</a>
+      <a class="relative py-2 text-[0.82rem] font-bold text-ink transition-colors hover:text-brand after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all hover:after:w-full aria-[current=page]:text-brand aria-[current=page]:after:w-full" href="/pages/reviews.html" data-nav="reviews">Отзывы</a>
+      <a class="relative py-2 text-[0.82rem] font-bold text-ink transition-colors hover:text-brand after:absolute after:inset-x-0 after:bottom-0 after:mx-auto after:h-0.5 after:w-0 after:rounded-full after:bg-brand after:transition-all hover:after:w-full aria-[current=page]:text-brand aria-[current=page]:after:w-full" href="/pages/contacts.html" data-nav="contacts">Контакты</a>
     </nav>
 
-    <div class="header-actions">
-      <span class="user-greeting" id="userGreeting" hidden></span>
-      <button class="auth-btn" id="openAuthBtn" type="button">Войти / Регистрация</button>
-      <button class="cart-btn" id="openCartBtn" type="button" aria-label="Открыть корзину">
-        <span aria-hidden="true">🛒</span> Корзина <span class="cart-count" id="headerCartCount">0</span>
+    <div class="ml-auto flex w-full flex-wrap items-center justify-center gap-2 lg:w-auto lg:justify-end">
+      <span class="max-w-32 truncate text-xs font-bold text-brand-dark" id="userGreeting" hidden></span>
+      <button class="rounded-full border border-brand/20 bg-white px-3.5 py-2 text-xs font-extrabold text-brand-dark transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand-light/30" id="openAuthBtn" type="button">Войти / Регистрация</button>
+      <button class="inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-2 text-sm font-extrabold text-ink transition hover:-translate-y-0.5 hover:bg-brand-light/80" id="openCartBtn" type="button" aria-label="Открыть корзину">
+        <span aria-hidden="true">🛒</span> Корзина <span class="inline-flex min-h-6 min-w-6 items-center justify-center rounded-full bg-gold px-1.5 text-xs font-black text-ink" id="headerCartCount">0</span>
       </button>
     </div>
   </div>

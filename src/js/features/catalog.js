@@ -35,16 +35,16 @@
     const id = String(item.id);
     const favorite = state.favoriteDishIds.has(id);
     return `
-      <article class="card">
-        <div class="card-image-wrap">
-          <img src="${escapeHtml(getExternalImage(item.imageUrl))}" alt="${escapeHtml(item.title)}" class="card-img" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_DISH_IMAGE}'">
-          <span class="dish-category">${escapeHtml(item.category || 'Домашняя кухня')}</span>
-          <button class="favorite-btn ${favorite ? 'is-favorite' : ''}" type="button" data-favorite="${escapeHtml(id)}" aria-label="${favorite ? 'Убрать из избранного' : 'Добавить в избранное'}" aria-pressed="${favorite}">${favorite ? '♥' : '♡'}</button>
+      <article class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-warm">
+        <div class="relative overflow-hidden">
+          <img src="${escapeHtml(getExternalImage(item.imageUrl))}" alt="${escapeHtml(item.title)}" class="h-52 w-full bg-cream-200 object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_DISH_IMAGE}'">
+          <span class="absolute bottom-3 left-3 rounded-full border border-white/70 bg-cream/95 px-3 py-1.5 text-[0.7rem] font-extrabold text-brand-dark shadow-sm">${escapeHtml(item.category || 'Домашняя кухня')}</span>
+          <button class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/95 text-2xl leading-none text-brand shadow-md transition hover:scale-110 hover:bg-brand-light aria-pressed:animate-heart-pop" type="button" data-favorite="${escapeHtml(id)}" aria-label="${favorite ? 'Убрать из избранного' : 'Добавить в избранное'}" aria-pressed="${favorite}">${favorite ? '♥' : '♡'}</button>
         </div>
-        <div class="card-content">
-          <div class="card-title-row"><h3 class="card-title">${escapeHtml(item.title || 'Блюдо')}</h3><span class="card-price">${Number(item.price).toLocaleString('ru-RU')} ₽</span></div>
-          <p class="card-desc">${escapeHtml(item.description || 'Приготовлено с заботой и из свежих продуктов.')}</p>
-          <button class="card-btn" type="button" data-add="${escapeHtml(id)}"><span aria-hidden="true">＋</span> В корзину</button>
+        <div class="flex flex-1 flex-col p-5">
+          <div class="mb-2 flex items-start justify-between gap-3"><h3 class="text-lg font-extrabold leading-snug text-ink">${escapeHtml(item.title || 'Блюдо')}</h3><span class="whitespace-nowrap text-lg font-extrabold text-brand-dark">${Number(item.price).toLocaleString('ru-RU')} ₽</span></div>
+          <p class="mb-5 flex-1 text-sm leading-6 text-ink-muted">${escapeHtml(item.description || 'Приготовлено с заботой и из свежих продуктов.')}</p>
+          <button class="btn-primary w-full gap-2 px-4" type="button" data-add="${escapeHtml(id)}"><span aria-hidden="true">＋</span> В корзину</button>
         </div>
       </article>`;
   }
@@ -54,7 +54,7 @@
     if (!container) return;
     const categories = ['Все', ...new Set(state.menuData.map((item) => item.category).filter(Boolean))];
     container.innerHTML = categories.map((category) => `
-      <button class="filter-btn ${category === state.currentCategory ? 'active' : ''}" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === state.currentCategory}">${escapeHtml(category)}</button>
+      <button class="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-brand hover:bg-brand-light/40 aria-pressed:border-brand aria-pressed:bg-brand aria-pressed:text-white" type="button" data-category="${escapeHtml(category)}" aria-pressed="${category === state.currentCategory}">${escapeHtml(category)}</button>
     `).join('');
   }
 
@@ -64,13 +64,13 @@
     const items = visibleItems();
     if (!items.length) {
       if (state.showFavoritesOnly) {
-        grid.innerHTML = '<div class="empty-state favorites-empty"><span>♡</span><h3>Избранное пока пусто</h3><p>Нажимайте на сердечко у блюд, чтобы собрать свою подборку.</p></div>';
+        grid.innerHTML = '<div class="col-span-full flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm leading-6 text-ink-muted"><span class="mb-2 text-4xl text-brand">♡</span><h3 class="mb-1 text-lg font-bold text-ink">Избранное пока пусто</h3><p>Нажимайте на сердечко у блюд, чтобы собрать свою подборку.</p></div>';
       } else if (state.menuLoadError) {
-        grid.innerHTML = '<div class="empty-state"><span>⚠️</span><h3>Не удалось загрузить меню</h3><p>Проверьте настройки Firebase и правила доступа к коллекции menu. Подробности доступны в консоли браузера.</p></div>';
+        grid.innerHTML = '<div class="col-span-full flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm leading-6 text-ink-muted"><span class="mb-2 text-4xl">⚠️</span><h3 class="mb-1 text-lg font-bold text-ink">Не удалось загрузить меню</h3><p>Проверьте настройки Firebase и правила доступа к коллекции menu. Подробности доступны в консоли браузера.</p></div>';
       } else if (state.menuLoadDiagnostics && state.menuLoadDiagnostics.documentsFound === 0) {
-        grid.innerHTML = `<div class="empty-state"><span>🍽️</span><h3>Меню пока пустое</h3><p>Подключение к Firebase работает, но в проекте <strong>${escapeHtml(state.menuLoadDiagnostics.projectId)}</strong> коллекция <strong>menu</strong> пока не содержит блюд.</p></div>`;
+        grid.innerHTML = `<div class="col-span-full flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm leading-6 text-ink-muted"><span class="mb-2 text-4xl">🍽️</span><h3 class="mb-1 text-lg font-bold text-ink">Меню пока пустое</h3><p>Подключение к Firebase работает, но в проекте <strong>${escapeHtml(state.menuLoadDiagnostics.projectId)}</strong> коллекция <strong>menu</strong> пока не содержит блюд.</p></div>`;
       } else {
-        grid.innerHTML = '<div class="empty-state"><span>🍽️</span><h3>Ничего не найдено</h3><p>Попробуйте изменить запрос или выбрать другую категорию.</p></div>';
+        grid.innerHTML = '<div class="col-span-full flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm leading-6 text-ink-muted"><span class="mb-2 text-4xl">🍽️</span><h3 class="mb-1 text-lg font-bold text-ink">Ничего не найдено</h3><p>Попробуйте изменить запрос или выбрать другую категорию.</p></div>';
       }
     } else {
       grid.innerHTML = items.map(cardMarkup).join('');
@@ -85,7 +85,7 @@
     const items = state.menuData.slice(0, 3);
     grid.innerHTML = items.length
       ? items.map(cardMarkup).join('')
-      : '<div class="empty-state"><p>Загляните в меню, чтобы выбрать блюда.</p></div>';
+      : '<div class="col-span-full flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm leading-6 text-ink-muted"><p>Загляните в меню, чтобы выбрать блюда.</p></div>';
   }
 
   function updateFavoritesCounter() {
@@ -93,7 +93,6 @@
     const button = document.getElementById('favoritesFilterBtn');
     if (count) count.textContent = String(state.favoriteDishIds.size);
     if (button) {
-      button.classList.toggle('active', state.showFavoritesOnly);
       button.setAttribute('aria-pressed', String(state.showFavoritesOnly));
     }
   }

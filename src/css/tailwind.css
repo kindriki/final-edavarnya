@@ -1,4 +1,66 @@
-/* Tailwind CSS entry point. Theme and content paths live in tailwind.config.js. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --color-brand: 184 70 45;
+    --color-brand-dark: 145 51 31;
+    --color-brand-light: 248 230 219;
+    --color-cream: 255 250 244;
+    --color-cream-50: 255 253 251;
+    --color-cream-100: 255 247 236;
+    --color-cream-200: 247 233 220;
+    --color-cream-300: 232 221 213;
+    --color-cream-400: 211 196 186;
+    --color-cream-500: 188 169 157;
+    --color-ink: 45 33 27;
+    --color-ink-deep: 75 43 32;
+    --color-muted: 123 106 96;
+    --color-gold: 231 162 59;
+    --color-gold-light: 244 199 124;
+    --color-line: 240 223 209;
+    --color-surface: 255 255 255;
+    --color-success: 27 67 50;
+    --color-danger: 165 40 40;
+    --page-width: 77.5rem;
+    --hero-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1800&auto=format&fit=crop');
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply min-h-screen bg-cream text-ink font-sans antialiased;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible, a:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-gold;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-dark px-5 py-3 text-sm font-extrabold text-white shadow-md transition duration-200 hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center rounded-full border border-brand/20 bg-white px-5 py-3 text-sm font-extrabold text-brand-dark transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:bg-brand-light/30;
+  }
+
+  .empty-state {
+    @apply flex min-h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-white px-6 py-10 text-center text-sm leading-6 text-ink-muted;
+  }
+}

@@ -11,14 +11,16 @@
     "check": "node scripts/check.mjs",
     "test": "node --test tests/*.test.mjs",
     "clean": "node scripts/clean.mjs",
-    "validate": "npm run check && npm run build && npm test"
+    "validate": "npm run check && npm run build && npm test && npm run audit",
+    "audit": "npm audit --audit-level=moderate",
+    "audit:fix": "npm audit fix"
   },
   "devDependencies": {
     "tailwindcss": "3.4.19"
   },
   "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=10.0.0"
+    "node": ">=26.13.1",
+    "npm": ">=11.20.0"
   },
-  "packageManager": "npm@10.9.2"
+  "packageManager": "npm@11.20.0"
 }

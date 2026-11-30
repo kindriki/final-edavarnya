@@ -7,7 +7,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JS_ROOTS = ['src/js', 'scripts', 'server'].map((relative) => path.join(ROOT, relative));
 const REQUIRED_PAGES = ['about.html', 'contacts.html', 'delivery.html', 'menu.html', 'reviews.html'];
 const REQUIRED_FILES = [
-  'tailwind.config.js', 'package.json', 'src/css/tailwind.css', 'src/css/site.css', 'docs/ARCHITECTURE.md', 'public/favicon.svg', 'public/404.html',
+  'tailwind.config.js', 'package.json', 'package-lock.json', '.nvmrc', 'src/css/tailwind.css', 'src/css/site.css', 'docs/ARCHITECTURE.md', 'public/favicon.svg', 'public/404.html',
   'src/partials/head.html', 'src/partials/header.html', 'src/partials/footer.html',
   'src/partials/modals.html', 'src/partials/scripts.html',
   'src/js/core/state.js', 'src/js/core/firebase-config.js', 'src/js/core/ui.js',
@@ -80,13 +80,49 @@ const packageJson = JSON.parse(await readFile(path.join(ROOT, 'package.json'), '
 if (packageJson.devDependencies?.tailwindcss !== '3.4.19') {
   errors.push('Ожидается Tailwind CSS 3.4.19 с поддержкой tailwind.config.js.');
 }
+if (packageJson.engines?.node !== '>=26.13.1' || packageJson.engines?.npm !== '>=11.20.0') {
+  errors.push('package.json должен требовать Node.js >=26.13.1 и npm >=11.20.0.');
+}
+if ((await readFile(path.join(ROOT, '.nvmrc'), 'utf8')).trim() !== '26.13.1') {
+  errors.push('.nvmrc должен фиксировать Node.js 26.13.1.');
+}
+const lock = JSON.parse(await readFile(path.join(ROOT, 'package-lock.json'), 'utf8'));
+if (lock.lockfileVersion !== 3 || lock.packages?.['']?.devDependencies?.tailwindcss !== '3.4.19'
+  || lock.name !== packageJson.name || lock.version !== packageJson.version
+  || lock.packages?.['']?.engines?.node !== packageJson.engines?.node
+  || lock.packages?.['']?.engines?.npm !== packageJson.engines?.npm) {
+  errors.push('package-lock.json должен соответствовать package.json, содержать lockfileVersion 3 и точную версию Tailwind CSS 3.4.19.');
+}
+if (packageJson.scripts?.audit !== 'npm audit --audit-level=moderate' || !packageJson.scripts?.['audit:fix']) {
+  errors.push('В package.json должна быть команда npm audit с порогом moderate и команда npm run audit:fix.');
+}
+const npmrc = await readFile(path.join(ROOT, '.npmrc'), 'utf8');
+if (!/^audit=true$/m.test(npmrc)) errors.push('.npmrc должен включать автоматический аудит зависимостей (audit=true).');
+if (!/node-version-file:\s*\.nvmrc/.test(await readFile(path.join(ROOT, '.github/workflows/ci.yml'), 'utf8'))) {
+  errors.push('CI должен использовать версию Node.js из .nvmrc.');
+}
+if (!/FROM node:26\.13\.1-alpine/.test(await readFile(path.join(ROOT, 'Dockerfile'), 'utf8'))) {
+  errors.push('Docker build-stage должен использовать Node.js 26.13.1.');
+}
+const siteCss = await readFile(path.join(ROOT, 'src/css/site.css'), 'utf8');
+if (/\.grid\s*\{/.test(siteCss)) errors.push('src/css/site.css не должен переопределять utility-класс Tailwind .grid.');
+const styledFiles = [...htmlFiles, 'public/404.html', 'src/partials/head.html', 'src/partials/header.html', 'src/partials/footer.html', 'src/partials/modals.html', ...jsFiles.map((file) => path.relative(ROOT, file))];
+for (const relative of styledFiles) {
+  const source = await readFile(path.join(ROOT, relative), 'utf8');
+  if (/(?:text|bg|border|from|to|via)-\[#[0-9a-f]{3,8}\]/i.test(source)) {
+    errors.push(`${relative}: используйте общие цветовые токены вместо произвольных hex-цветов в utility-классах.`);
+  }
+}
 const tailwindInput = await readFile(path.join(ROOT, 'src/css/tailwind.css'), 'utf8');
 for (const directive of ['@tailwind base;', '@tailwind components;', '@tailwind utilities;']) {
   if (!tailwindInput.includes(directive)) errors.push(`В src/css/tailwind.css отсутствует директива ${directive}`);
 }
 const tailwindConfig = await readFile(path.join(ROOT, 'tailwind.config.js'), 'utf8');
-for (const sourcePath of ['./index.html', './pages/**/*.html', './src/partials/**/*.html', './src/js/**/*.js']) {
+for (const sourcePath of ['./index.html', './pages/**/*.html', './public/**/*.html', './src/partials/**/*.html', './src/js/**/*.js']) {
   if (!tailwindConfig.includes(sourcePath)) errors.push(`tailwind.config.js не сканирует ${sourcePath}`);
+}
+for (const token of ['--color-brand', '--color-cream', '--color-ink', '--color-gold', '--color-line', '--color-success', '--color-danger']) {
+  if (!tailwindInput.includes(token) || !tailwindConfig.includes(token)) errors.push(`Цветовой токен ${token} должен иметь единый источник в Tailwind theme.`);
 }
 
 if (errors.length) {

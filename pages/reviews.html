@@ -10,26 +10,26 @@
 </head>
 <body data-page="reviews">
   <!-- SITE_HEADER -->
-  <main class="page-main">
-    <section class="page-hero">
-      <div class="page-hero-inner">
-        <span class="page-kicker">Мнения гостей</span>
-        <h1 class="page-title">Что о нас говорят</h1>
-        <p class="page-lead">Ваши впечатления помогают нам становиться лучше. Здесь публикуются отзывы гостей, а авторизованные пользователи могут оставить свой.</p>
+  <main class="min-h-[58vh]">
+    <section class="border-b border-line bg-gradient-to-br from-cream-100 via-cream to-brand-light/40 px-5 py-14 text-center sm:px-7 sm:py-20 lg:px-10">
+      <div class="mx-auto w-full max-w-[51.25rem]">
+        <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-light px-3 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] text-brand-dark">Мнения гостей</span>
+        <h1 class="mb-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">Что о нас говорят</h1>
+        <p class="mx-auto max-w-[43.75rem] text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Ваши впечатления помогают нам становиться лучше. Здесь публикуются отзывы гостей, а авторизованные пользователи могут оставить свой.</p>
       </div>
     </section>
-    <section class="reviews-section" aria-labelledby="reviewsTitle">
-      <div class="page-container">
-        <h2 class="section-title" id="reviewsTitle">Отзывы наших гостей</h2>
-        <div class="reviews-grid" id="reviewsGrid" aria-live="polite">
-          <p style="text-align:center;width:100%">Загрузка отзывов...</p>
+    <section class="bg-gradient-to-b from-white to-cream-100 py-12 sm:py-16" aria-labelledby="reviewsTitle">
+      <div class="mx-auto w-full max-w-page px-5 sm:px-7 lg:px-10">
+        <h2 class="mb-9 text-center font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl" id="reviewsTitle">Отзывы наших гостей</h2>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" id="reviewsGrid" aria-live="polite">
+          <p class="col-span-full w-full py-8 text-center text-sm text-ink-muted">Загрузка отзывов...</p>
         </div>
-        <div class="review-form-wrap" data-aos="fade-up">
-          <h3>Оставить отзыв</h3>
-          <p class="form-note" id="reviewAuthNote">Войдите или зарегистрируйтесь, чтобы оставить отзыв.</p>
-          <form id="reviewForm" class="review-form">
-            <label>Оценка
-              <select name="rating" required>
+        <div class="mx-auto mt-12 max-w-[42.5rem] rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8" data-aos="fade-up">
+          <h3 class="mb-2 font-display text-2xl font-extrabold text-ink">Оставить отзыв</h3>
+          <p class="mb-5 text-sm leading-6 text-ink-muted" id="reviewAuthNote">Войдите или зарегистрируйтесь, чтобы оставить отзыв.</p>
+          <form id="reviewForm" class="grid gap-4">
+            <label class="grid gap-2 text-sm font-bold text-ink">Оценка
+              <select class="w-full rounded-xl border border-line bg-cream-50 px-3.5 py-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" name="rating" required>
                 <option value="5">★★★★★ — Отлично</option>
                 <option value="4">★★★★☆ — Хорошо</option>
                 <option value="3">★★★☆☆ — Нормально</option>
@@ -37,11 +37,11 @@
                 <option value="1">★☆☆☆☆ — Очень плохо</option>
               </select>
             </label>
-            <label>Ваш отзыв
-              <textarea name="text" required minlength="5" maxlength="1000" placeholder="Расскажите, что вам понравилось..." rows="4"></textarea>
+            <label class="grid gap-2 text-sm font-bold text-ink">Ваш отзыв
+              <textarea class="w-full resize-y rounded-xl border border-line bg-cream-50 px-3.5 py-3 text-sm text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10" name="text" required minlength="5" maxlength="1000" placeholder="Расскажите, что вам понравилось..." rows="4"></textarea>
             </label>
-            <div id="reviewError" class="error-message" role="alert" hidden></div>
-            <button class="btn-primary" type="submit" id="submitReviewBtn" disabled>Опубликовать отзыв</button>
+            <div id="reviewError" class="rounded-lg bg-danger/10 px-3 py-2.5 text-sm text-danger" role="alert" hidden></div>
+            <button class="btn-primary px-7 shadow-warm" type="submit" id="submitReviewBtn" disabled>Опубликовать отзыв</button>
           </form>
         </div>
       </div>

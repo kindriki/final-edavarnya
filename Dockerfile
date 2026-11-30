@@ -1,9 +1,9 @@
 # Build the static site with pinned Node.js dependencies.
-FROM node:22-alpine AS build
+FROM node:26.13.1-alpine AS build
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install --no-audit --no-fund
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
 
 COPY . .
 ARG SITE_URL=http://localhost:8081

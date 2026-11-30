@@ -10,49 +10,49 @@
 </head>
 <body data-page="delivery">
   <!-- SITE_HEADER -->
-  <main class="page-main">
-    <section class="page-hero">
-      <div class="page-hero-inner">
-        <span class="page-kicker">Всё прозрачно</span>
-        <h1 class="page-title">Доставка и оплата</h1>
-        <p class="page-lead">Собрали основные условия заказа в одном месте. Итоговая стоимость и пороги доставки берутся из настроек проекта.</p>
+  <main class="min-h-[58vh]">
+    <section class="border-b border-line bg-gradient-to-br from-cream-100 via-cream to-brand-light/40 px-5 py-14 text-center sm:px-7 sm:py-20 lg:px-10">
+      <div class="mx-auto w-full max-w-[51.25rem]">
+        <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-light px-3 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] text-brand-dark">Всё прозрачно</span>
+        <h1 class="mb-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">Доставка и оплата</h1>
+        <p class="mx-auto max-w-[43.75rem] text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Собрали основные условия заказа в одном месте. Итоговая стоимость и пороги доставки берутся из настроек проекта.</p>
       </div>
     </section>
-    <section class="content-section page-container">
+    <section class="py-12 sm:py-16 lg:py-[4.75rem] mx-auto w-full max-w-page px-5 sm:px-7 lg:px-10">
       <div class="mx-auto max-w-3xl text-center">
-        <h2 class="content-heading">Когда ждать заказ?</h2>
-        <p class="content-copy">Ориентировочное время доставки — 45–60 минут. Фактическое время может зависеть от загруженности кухни и дорожной обстановки.</p>
+        <h2 class="mb-3 font-display text-2xl font-extrabold leading-tight text-ink sm:text-3xl">Когда ждать заказ?</h2>
+        <p class="leading-7 text-ink-muted">Ориентировочное время доставки — 45–60 минут. Фактическое время может зависеть от загруженности кухни и дорожной обстановки.</p>
       </div>
-      <div class="delivery-price-grid">
-        <article class="delivery-price-card">
-          <span>Стоимость доставки</span>
-          <strong data-setting="deliveryCost">199 ₽</strong>
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-2xl border border-line bg-white p-6 shadow-card">
+          <span class="block text-sm font-bold text-ink-muted">Стоимость доставки</span>
+          <strong class="mt-2 block text-3xl font-extrabold text-brand-dark" data-setting="deliveryCost">199 ₽</strong>
         </article>
-        <article class="delivery-price-card">
-          <span>Бесплатная доставка от</span>
-          <strong data-setting="freeDeliveryThreshold">1 500 ₽</strong>
+        <article class="rounded-2xl border border-line bg-white p-6 shadow-card">
+          <span class="block text-sm font-bold text-ink-muted">Бесплатная доставка от</span>
+          <strong class="mt-2 block text-3xl font-extrabold text-brand-dark" data-setting="freeDeliveryThreshold">1 500 ₽</strong>
         </article>
-        <article class="delivery-price-card">
-          <span>Минимальная сумма товаров</span>
-          <strong data-setting="minOrderAmount">500 ₽</strong>
+        <article class="rounded-2xl border border-line bg-white p-6 shadow-card">
+          <span class="block text-sm font-bold text-ink-muted">Минимальная сумма товаров</span>
+          <strong class="mt-2 block text-3xl font-extrabold text-brand-dark" data-setting="minOrderAmount">500 ₽</strong>
         </article>
       </div>
-      <div class="notice-panel">Точные значения загружаются из Firestore (коллекция <strong>settings</strong>, документ <strong>app_config</strong>). Если настройки недоступны, используются значения по умолчанию, указанные в проекте.</div>
+      <div class="mt-7 rounded-2xl border border-brand/20 bg-cream-100 px-5 py-4 leading-7 text-ink-muted">Точные значения загружаются из Firestore (коллекция <strong>settings</strong>, документ <strong>app_config</strong>). Если настройки недоступны, используются значения по умолчанию, указанные в проекте.</div>
     </section>
-    <section class="content-section content-section--soft">
-      <div class="page-container">
+    <section class="py-12 sm:py-16 lg:py-[4.75rem] bg-gradient-to-b from-cream to-cream-100">
+      <div class="mx-auto w-full max-w-page px-5 sm:px-7 lg:px-10">
         <div class="mx-auto max-w-2xl text-center">
-          <h2 class="content-heading">Как оформить заказ</h2>
-          <p class="content-copy">Всего три шага — и блюдо отправится к вам.</p>
+          <h2 class="mb-3 font-display text-2xl font-extrabold leading-tight text-ink sm:text-3xl">Как оформить заказ</h2>
+          <p class="leading-7 text-ink-muted">Всего три шага — и блюдо отправится к вам.</p>
         </div>
-        <div class="delivery-steps">
-          <article class="delivery-step"><div><h3>Выберите блюда</h3><p>Откройте меню, воспользуйтесь поиском и добавьте нужные позиции в корзину.</p></div></article>
-          <article class="delivery-step"><div><h3>Укажите адрес</h3><p>Для оформления заказа войдите в аккаунт и заполните контактные данные и адрес доставки.</p></div></article>
-          <article class="delivery-step"><div><h3>Получите заказ</h3><p>Оплата в учебной версии производится при получении: наличными или картой курьеру.</p></div></article>
+        <div class="mx-auto mt-8 grid max-w-[53rem] gap-4 [counter-reset:delivery-step]">
+          <article class="relative grid grid-cols-[2.625rem_minmax(0,1fr)] items-start gap-4 rounded-2xl border border-line bg-white p-5 before:grid before:h-10 before:w-10 before:place-items-center before:rounded-xl before:bg-brand before:text-sm before:font-black before:text-white before:[counter-increment:delivery-step] before:content-[counter(delivery-step)]"><div><h3>Выберите блюда</h3><p class="text-sm leading-6 text-ink-muted">Откройте меню, воспользуйтесь поиском и добавьте нужные позиции в корзину.</p></div></article>
+          <article class="relative grid grid-cols-[2.625rem_minmax(0,1fr)] items-start gap-4 rounded-2xl border border-line bg-white p-5 before:grid before:h-10 before:w-10 before:place-items-center before:rounded-xl before:bg-brand before:text-sm before:font-black before:text-white before:[counter-increment:delivery-step] before:content-[counter(delivery-step)]"><div><h3>Укажите адрес</h3><p class="text-sm leading-6 text-ink-muted">Для оформления заказа войдите в аккаунт и заполните контактные данные и адрес доставки.</p></div></article>
+          <article class="relative grid grid-cols-[2.625rem_minmax(0,1fr)] items-start gap-4 rounded-2xl border border-line bg-white p-5 before:grid before:h-10 before:w-10 before:place-items-center before:rounded-xl before:bg-brand before:text-sm before:font-black before:text-white before:[counter-increment:delivery-step] before:content-[counter(delivery-step)]"><div><h3>Получите заказ</h3><p class="text-sm leading-6 text-ink-muted">Оплата в учебной версии производится при получении: наличными или картой курьеру.</p></div></article>
         </div>
-        <div class="content-actions justify-center">
-          <a class="btn-primary" href="/pages/menu.html">Выбрать блюда</a>
-          <a class="btn-secondary-link" href="/pages/contacts.html">Задать вопрос</a>
+        <div class="mt-7 flex flex-wrap items-center gap-3 justify-center">
+          <a class="btn-primary px-7 shadow-warm" href="/pages/menu.html">Выбрать блюда</a>
+          <a class="btn-secondary" href="/pages/contacts.html">Задать вопрос</a>
         </div>
       </div>
     </section>

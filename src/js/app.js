@@ -31,7 +31,7 @@
     state.menuLoadError = error || new Error('Menu is unavailable');
     const grid = document.getElementById('menuGrid') || document.getElementById('featuredMenuGrid');
     if (grid) {
-      grid.innerHTML = '<div class="empty-state"><span>⚠️</span><h3>Не удалось загрузить меню</h3><p>Проверьте настройки Firebase, подключение к интернету и правила Firestore.</p></div>';
+      grid.innerHTML = '<div class="empty-state"><span class="mb-2 text-4xl" aria-hidden="true">⚠️</span><h3 class="mb-1 text-lg font-bold text-ink">Не удалось загрузить меню</h3><p>Проверьте настройки Firebase, подключение к интернету и правила Firestore.</p></div>';
     }
   }
 

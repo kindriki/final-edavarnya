@@ -32,8 +32,8 @@ test('собраны главная и пять самостоятельных �
 test('общие элементы встроены во все страницы без оставшихся маркеров', async () => {
   for (const relative of await builtPages()) {
     const html = await readDist(relative);
-    assert.match(html, /class="site-header"/, `${relative}: нет шапки`);
-    assert.match(html, /class="site-footer"/, `${relative}: нет подвала`);
+    assert.match(html, /class="[^"]*\bsite-header\b[^"]*"/, `${relative}: нет шапки`);
+    assert.match(html, /class="[^"]*\bsite-footer\b[^"]*"/, `${relative}: нет подвала`);
     assert.match(html, /id="authModal"/, `${relative}: нет окна авторизации`);
     assert.match(html, /id="cartModal"/, `${relative}: нет корзины`);
     assert.doesNotMatch(html, /<!-- SITE_(?:HEAD|HEADER|FOOTER|MODALS|SCRIPTS) -->/, `${relative}: остались маркеры сборки`);

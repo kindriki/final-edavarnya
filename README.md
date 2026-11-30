@@ -29,8 +29,7 @@
 
 ## Требования
 
-- Node.js 22 LTS (поддерживается Node.js 20+).
-- npm 10+.
+- Node.js 26.13.1 LTS и npm 11.20.0 (версии закреплены в `.nvmrc` и `package.json`).
 - Для Docker-запуска — Docker Desktop или Docker Engine с Docker Compose.
 
 ## Быстрый запуск на Windows PowerShell
@@ -38,7 +37,7 @@
 Открой терминал в корневой папке `edavarnya-project`:
 
 ```powershell
-npm install
+npm ci
 npm run check
 npm run build
 npm test
@@ -59,7 +58,7 @@ npm run start
 | `npm run dev` | Собирает проект и запускает локальный сервер |
 | `npm run start` | Запускает сервер для уже собранного `dist/` |
 | `npm run clean` | Удаляет папку `dist/` |
-| `npm run validate` | Последовательно выполняет check, build и test |
+| `npm run validate` | Последовательно выполняет check, build, test и аудит зависимостей |
 
 ## Структура каталогов
 
@@ -88,14 +87,15 @@ edavarnya-project/
 └── package.json              # npm-команды и зависимости
 ```
 
-`dist/` создаётся командой сборки и намеренно не хранится в Git. При первом `npm install` npm создаст `package-lock.json`; его следует добавить в Git, чтобы зафиксировать разрешённые версии зависимостей. Docker самостоятельно формирует `dist/` внутри build-stage.
+`dist/` создаётся командой сборки и намеренно не хранится в Git. `package-lock.json` хранит точное дерево зависимостей и входит в Git. Для повторяемой установки используйте `npm ci`; перед публикацией запускайте `npm run audit`. Проверка аудита также включена в CI. Docker самостоятельно формирует `dist/` внутри build-stage.
 
 ## Tailwind CSS
 
 - Исходный CSS: `src/css/tailwind.css`.
 - Конфигурация темы и content paths: `tailwind.config.js`.
 - Скомпилированный CSS: `dist/assets/css/tailwind.css`.
-- Дополнительные компоненты и адаптивные стили проекта: `src/css/site.css`.
+- Переиспользуемые Tailwind-компоненты (`.btn-primary`, `.empty-state`): `@layer components` в `src/css/tailwind.css`.
+- Собственный `src/css/site.css` оставлен для фонового эффекта hero, состояний модальных окон, анимации уведомлений и поддержки `prefers-reduced-motion`. Обычные сетки, отступы, типографика, карточки, формы и кнопки оформляются utility-классами Tailwind.
 
 Используется Tailwind CSS **3.4.19** — последняя версия ветки 3.x, выбранная ради полноценной поддержки привычного JavaScript-конфига без режима совместимости Tailwind 4. CLI явно получает путь к `tailwind.config.js`, а content paths охватывают главную страницу, все страницы, partials и клиентские модули.
 
@@ -142,3 +142,7 @@ docker compose up --build -d
 ## Страница ошибки
 
 `public/404.html` используется локальным сервером и Nginx для понятной страницы при переходе по несуществующему адресу.
+
+## Проверка зависимостей
+
+Для аудита установленных npm-зависимостей запустите `npm run audit`. Исправление совместимых уязвимых версий выполняется отдельно командой `npm run audit:fix`; после неё проверьте сборку и тесты.

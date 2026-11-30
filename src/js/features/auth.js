@@ -54,7 +54,6 @@
   function setMode(mode) {
     authMode = mode === 'register' ? 'register' : 'login';
     document.querySelectorAll('[data-auth-mode]').forEach((button) => {
-      button.classList.toggle('active', button.dataset.authMode === authMode);
       button.setAttribute('aria-selected', String(button.dataset.authMode === authMode));
     });
     const nameWrap = document.getElementById('authNameWrap');

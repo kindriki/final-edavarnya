@@ -10,32 +10,32 @@
 </head>
 <body data-page="menu">
   <!-- SITE_HEADER -->
-  <main class="page-main">
-    <section class="page-hero">
-      <div class="page-hero-inner">
-        <span class="page-kicker">Готовим с душой</span>
-        <h1 class="page-title">Наше меню</h1>
-        <p class="page-lead">Выберите блюда, которые хочется попробовать сегодня. Ищите по названию, сортируйте по цене и добавляйте понравившееся в корзину.</p>
+  <main class="min-h-[58vh]">
+    <section class="border-b border-line bg-gradient-to-br from-cream-100 via-cream to-brand-light/40 px-5 py-14 text-center sm:px-7 sm:py-20 lg:px-10">
+      <div class="mx-auto w-full max-w-[51.25rem]">
+        <span class="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-light px-3 py-1.5 text-[0.7rem] font-extrabold uppercase tracking-[0.08em] text-brand-dark">Готовим с душой</span>
+        <h1 class="mb-4 font-display text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">Наше меню</h1>
+        <p class="mx-auto max-w-[43.75rem] text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">Выберите блюда, которые хочется попробовать сегодня. Ищите по названию, сортируйте по цене и добавляйте понравившееся в корзину.</p>
       </div>
     </section>
-    <section class="menu-section page-container" id="menu" aria-label="Каталог блюд">
-      <div class="menu-tools" data-aos="fade-up">
-        <label class="search-box" for="menuSearch">
-          <span aria-hidden="true">⌕</span>
-          <input id="menuSearch" type="search" placeholder="Найти блюдо..." autocomplete="off">
-          <button id="clearSearchBtn" type="button" aria-label="Очистить поиск">×</button>
+    <section class="mx-auto w-full max-w-page px-5 py-12 sm:px-7 sm:py-16 lg:px-10" id="menu" aria-label="Каталог блюд">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3" data-aos="fade-up">
+        <label class="flex min-w-[14rem] flex-1 items-center gap-2.5 rounded-2xl border border-line bg-white px-3.5 shadow-sm transition focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10" for="menuSearch">
+          <span class="text-2xl leading-none text-brand" aria-hidden="true">⌕</span>
+          <input class="min-w-0 flex-1 bg-transparent py-3.5 text-sm text-ink outline-none placeholder:text-ink-muted" id="menuSearch" type="search" placeholder="Найти блюдо..." autocomplete="off">
+          <button class="rounded-full px-2 py-1 text-2xl leading-none text-ink-muted transition hover:bg-cream-100 hover:text-brand" id="clearSearchBtn" type="button" aria-label="Очистить поиск">×</button>
         </label>
-        <button class="favorites-filter" id="favoritesFilterBtn" type="button" aria-pressed="false">♡ Избранное <span id="favoritesCount">0</span></button>
-        <select id="sortMenu" aria-label="Сортировка меню">
+        <button class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-brand/20 bg-white px-4 py-2.5 text-sm font-bold text-brand-dark transition hover:-translate-y-0.5 hover:border-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white sm:flex-none" id="favoritesFilterBtn" type="button" aria-pressed="false">♡ Избранное <span class="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-brand/10 px-1.5 text-xs aria-pressed:bg-white/20" id="favoritesCount">0</span></button>
+        <select class="min-h-11 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/10 sm:w-auto" id="sortMenu" aria-label="Сортировка меню">
           <option value="default">Сначала популярное</option>
           <option value="price-asc">Сначала дешевле</option>
           <option value="price-desc">Сначала дороже</option>
           <option value="name">По названию</option>
         </select>
       </div>
-      <div class="filters" id="filtersContainer" data-aos="fade-up" aria-label="Категории блюд"></div>
-      <div class="grid" id="menuGrid" aria-live="polite">
-        <p style="text-align:center;width:100%">Загрузка меню...</p>
+      <div class="mb-7 flex flex-wrap justify-center gap-2" id="filtersContainer" data-aos="fade-up" aria-label="Категории блюд"></div>
+      <div class="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3" id="menuGrid" aria-live="polite">
+        <p class="col-span-full w-full py-8 text-center text-sm text-ink-muted">Загрузка меню...</p>
       </div>
     </section>
   </main>

@@ -57,7 +57,7 @@
     countNode.textContent = String(totalItems);
 
     if (!items.length) {
-      container.innerHTML = '<div class="empty-cart">Ваша корзина пуста 😔</div>';
+      container.innerHTML = '<div class="py-8 text-center text-sm text-ink-muted">Ваша корзина пуста 😔</div>';
       footer.style.display = 'none';
       return;
     }
@@ -66,36 +66,36 @@
     container.innerHTML = items.map((item) => {
       const itemTotal = item.price * item.quantity;
       return `
-        <div class="cart-item">
-          <div class="cart-item-info">
-            <div class="cart-item-title">${escapeHtml(item.title)}</div>
-            <div class="cart-item-price">${itemTotal.toLocaleString('ru-RU')} ₽</div>
+        <div class="mb-4 flex items-center gap-4 border-b border-line pb-4 last:border-0">
+          <div class="min-w-0 flex-1">
+            <div class="mb-1 text-sm font-bold text-ink">${escapeHtml(item.title)}</div>
+            <div class="text-sm font-extrabold text-brand-dark">${itemTotal.toLocaleString('ru-RU')} ₽</div>
           </div>
-          <div class="cart-controls">
-            <button class="qty-btn" type="button" data-quantity-id="${escapeHtml(item.id)}" data-quantity-change="-1" aria-label="Уменьшить количество">−</button>
-            <span class="qty-val">${item.quantity}</span>
-            <button class="qty-btn" type="button" data-quantity-id="${escapeHtml(item.id)}" data-quantity-change="1" aria-label="Увеличить количество">+</button>
+          <div class="flex items-center gap-2.5">
+            <button class="grid h-8 w-8 place-items-center rounded-full bg-cream-200 text-lg font-bold text-ink transition hover:bg-brand-light" type="button" data-quantity-id="${escapeHtml(item.id)}" data-quantity-change="-1" aria-label="Уменьшить количество">−</button>
+            <span class="w-5 text-center text-sm font-bold tabular-nums text-ink">${item.quantity}</span>
+            <button class="grid h-8 w-8 place-items-center rounded-full bg-cream-200 text-lg font-bold text-ink transition hover:bg-brand-light" type="button" data-quantity-id="${escapeHtml(item.id)}" data-quantity-change="1" aria-label="Увеличить количество">+</button>
           </div>
         </div>`;
     }).join('');
 
     const totals = getTotals();
-    let summary = `<div class="summary-row"><span>Товары (${totalItems}):</span><span>${totals.subtotal.toLocaleString('ru-RU')} ₽</span></div>`;
+    let summary = `<div class="mb-2 flex items-center justify-between gap-3 text-sm text-ink-muted"><span>Товары (${totalItems}):</span><span class="font-semibold text-ink">${totals.subtotal.toLocaleString('ru-RU')} ₽</span></div>`;
     if (totals.discountAmount > 0) {
-      summary += `<div class="summary-row discount"><span>Скидка (${escapeHtml(appliedPromo.code)}):</span><span>−${totals.discountAmount.toLocaleString('ru-RU')} ₽</span></div>`;
+      summary += `<div class="mb-2 flex items-center justify-between gap-3 text-sm font-bold text-success"><span>Скидка (${escapeHtml(appliedPromo.code)}):</span><span>−${totals.discountAmount.toLocaleString('ru-RU')} ₽</span></div>`;
     }
-    summary += `<div class="summary-row"><span>Доставка:</span><span>${totals.deliveryFee === 0 ? 'Бесплатно' : `${totals.deliveryFee.toLocaleString('ru-RU')} ₽`}</span></div>`;
+    summary += `<div class="mb-2 flex items-center justify-between gap-3 text-sm text-ink-muted"><span>Доставка:</span><span class="font-semibold text-ink">${totals.deliveryFee === 0 ? 'Бесплатно' : `${totals.deliveryFee.toLocaleString('ru-RU')} ₽`}</span></div>`;
 
     const freeThreshold = Number(state.settings.freeDeliveryThreshold ?? 1500);
     if (totals.afterDiscount < freeThreshold) {
       const left = Math.max(0, freeThreshold - totals.afterDiscount);
       const progress = freeThreshold > 0 ? Math.max(0, Math.min(100, totals.afterDiscount / freeThreshold * 100)) : 100;
-      summary += `<div class="delivery-progress"><p>Добавьте ещё <strong>${left.toLocaleString('ru-RU')} ₽</strong> для бесплатной доставки</p><div class="delivery-progress-track"><span style="width:${progress}%"></span></div></div>`;
+      summary += `<div class="my-3 rounded-xl bg-brand-light/60 p-3 text-xs leading-5 text-brand-dark"><p class="mb-2">Добавьте ещё <strong>${left.toLocaleString('ru-RU')} ₽</strong> для бесплатной доставки</p><div class="h-2 overflow-hidden rounded-full bg-brand/15"><span class="block h-full rounded-full bg-gradient-to-r from-brand to-gold transition-[width] duration-300" style="width:${progress}%"></span></div></div>`;
     } else {
-      summary += '<div class="delivery-progress delivery-unlocked">🎉 Бесплатная доставка активирована!</div>';
+      summary += '<div class="my-3 rounded-xl bg-success/10 px-3 py-2.5 text-center text-xs font-bold text-success">🎉 Бесплатная доставка активирована!</div>';
     }
-    summary += `<div class="total-row"><span>Итого:</span><span>${totals.total.toLocaleString('ru-RU')} ₽</span></div>`;
-    summary += `<div class="promo-block"><input type="text" id="promoInput" placeholder="Промокод" aria-label="Промокод" value="${appliedPromo ? escapeHtml(appliedPromo.code) : ''}"><button type="button" id="applyPromoBtn">Применить</button></div>`;
+    summary += `<div class="mb-4 mt-4 flex items-center justify-between gap-3 border-t border-line pt-4 text-lg font-extrabold text-brand-dark"><span>Итого:</span><span>${totals.total.toLocaleString('ru-RU')} ₽</span></div>`;
+    summary += `<div class="flex flex-wrap gap-2 border-t border-dashed border-line pt-4"><input class="min-w-0 flex-1 rounded-lg border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/10" type="text" id="promoInput" placeholder="Промокод" aria-label="Промокод" value="${appliedPromo ? escapeHtml(appliedPromo.code) : ''}"><button class="rounded-lg bg-ink px-4 py-2.5 text-sm font-bold text-white transition hover:bg-brand-dark" type="button" id="applyPromoBtn">Применить</button></div>`;
 
     const summaryNode = document.getElementById('cartSummary');
     if (summaryNode) summaryNode.innerHTML = summary;
