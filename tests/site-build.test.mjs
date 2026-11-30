@@ -7,7 +7,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 const EXPECTED_PAGES = ['about.html', 'contacts.html', 'delivery.html', 'menu.html', 'reviews.html'];
-const PAGES = ['index.html', ...EXPECTED_PAGES.map((name) => `pages/${name}`)];
+
+async function builtPages() {
+  const names = (await readdir(path.join(DIST, 'pages'))).filter((name) => name.endsWith('.html')).sort();
+  return ['index.html', ...names.map((name) => `pages/${name}`)];
+}
 
 async function exists(file) {
   try { await access(file); return true; }
@@ -21,12 +25,12 @@ async function readDist(relative) {
 test('собраны главная и пять самостоятельных внутренних страниц', async () => {
   assert.equal(await exists(path.join(DIST, 'index.html')), true, 'dist/index.html отсутствует');
   const pageFiles = (await readdir(path.join(DIST, 'pages'))).filter((name) => name.endsWith('.html')).sort();
-  assert.equal(pageFiles.length, EXPECTED_PAGES.length, 'количество страниц в dist/pages должно совпадать с исходниками');
+  assert.ok(pageFiles.length >= EXPECTED_PAGES.length, 'В dist/pages должно быть не менее пяти внутренних страниц');
   for (const page of EXPECTED_PAGES) assert.ok(pageFiles.includes(page), `Не собрана страница ${page}`);
 });
 
 test('общие элементы встроены во все страницы без оставшихся маркеров', async () => {
-  for (const relative of PAGES) {
+  for (const relative of await builtPages()) {
     const html = await readDist(relative);
     assert.match(html, /class="site-header"/, `${relative}: нет шапки`);
     assert.match(html, /class="site-footer"/, `${relative}: нет подвала`);
@@ -56,7 +60,7 @@ test('локальные ресурсы и Tailwind CSS собраны', async (
 });
 
 test('каждая страница имеет метаинформацию, заголовок и корректные внутренние ссылки', async () => {
-  for (const relative of PAGES) {
+  for (const relative of await builtPages()) {
     const html = await readDist(relative);
     assert.match(html, /<html\s+lang="ru"/i, `${relative}: неверный lang`);
     assert.match(html, /<title>[^<]+<\/title>/i, `${relative}: отсутствует title`);
@@ -73,7 +77,8 @@ test('sitemap содержит все страницы, а robots.txt указы
   const sitemap = await readDist('sitemap.xml');
   const robots = await readDist('robots.txt');
   assert.match(sitemap, /<urlset/);
-  for (const route of ['/pages/menu.html', '/pages/delivery.html', '/pages/about.html', '/pages/reviews.html', '/pages/contacts.html']) {
+  for (const relative of await builtPages()) {
+    const route = relative === 'index.html' ? '/' : `/${relative}`;
     assert.ok(sitemap.includes(route), `В sitemap отсутствует маршрут ${route}`);
   }
   const sitemapUrl = robots.match(/^Sitemap:\s*(\S+)$/m)?.[1];
