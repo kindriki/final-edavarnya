@@ -71,4 +71,4 @@
 - `/pages/reviews.html` — отзывы.
 - `/pages/contacts.html` — контакты.
 
-При добавлении страницы обновите навигацию в `src/partials/header.html` и `footer.html`, список sitemap в `scripts/build.mjs` и проверки в `scripts/check.mjs` / `tests/site-build.test.mjs`.
+При добавлении страницы обновите навигацию в `src/partials/header.html` и `footer.html`, sitemap автоматически формируется из файлов `pages/*.html` и проверки в `scripts/check.mjs` / `tests/site-build.test.mjs`.

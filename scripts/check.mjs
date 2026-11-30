@@ -7,7 +7,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const JS_ROOTS = ['src/js', 'scripts', 'server'].map((relative) => path.join(ROOT, relative));
 const REQUIRED_PAGES = ['about.html', 'contacts.html', 'delivery.html', 'menu.html', 'reviews.html'];
 const REQUIRED_FILES = [
-  'tailwind.config.js', 'package.json', 'src/css/tailwind.css', 'src/css/site.css', 'docs/ARCHITECTURE.md', 'public/favicon.svg',
+  'tailwind.config.js', 'package.json', 'src/css/tailwind.css', 'src/css/site.css', 'docs/ARCHITECTURE.md', 'public/favicon.svg', 'public/404.html',
   'src/partials/head.html', 'src/partials/header.html', 'src/partials/footer.html',
   'src/partials/modals.html', 'src/partials/scripts.html',
   'src/js/core/state.js', 'src/js/core/firebase-config.js', 'src/js/core/ui.js',

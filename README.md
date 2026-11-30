@@ -70,7 +70,7 @@ edavarnya-project/
 ├── deploy_result/            # скриншоты и подтверждения запуска/развёртывания
 ├── docs/                     # техническая документация
 ├── pages/                    # пять самостоятельных внутренних HTML-страниц
-├── public/                   # публичные статические файлы (favicon, robots)
+├── public/                   # публичные файлы (favicon, robots, 404)
 ├── scripts/                  # сборка, очистка и проверки
 ├── server/                   # локальный Node.js static server
 ├── src/
