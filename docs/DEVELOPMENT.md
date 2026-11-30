@@ -28,5 +28,5 @@ npm run start
 - Используйте `lang="ru"`, корректный `<title>`, description, один `<main>` и понятные заголовки.
 - Вставляйте все пять комментариев: `SITE_HEAD`, `SITE_HEADER`, `SITE_FOOTER`, `SITE_MODALS`, `SITE_SCRIPTS`.
 - Добавляйте маршрут в навигацию в `src/partials/header.html` и `footer.html`, если он должен быть доступен из меню.
-- Добавляйте маршрут в `scripts/build.mjs` sitemap.
+- Sitemap автоматически включает все HTML-файлы из `pages/`; отдельно править список маршрутов не нужно.
 - Укажите `data-page` на `<body>` и соответствующее значение `data-nav` для активного пункта меню.
