@@ -1,6 +1,6 @@
 (() => {
   const state = window.SiteState;
-  const DEFAULT_DISH_IMAGE = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=720&q=72';
+  const DEFAULT_DISH_IMAGE = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=65';
 
   function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -11,7 +11,16 @@
   function getExternalImage(value) {
     try {
       const url = new URL(String(value || ''));
-      return url.protocol === 'https:' ? url.href : DEFAULT_DISH_IMAGE;
+
+      if (url.protocol !== 'https:') return DEFAULT_DISH_IMAGE;
+      if (url.hostname === 'images.unsplash.com') {
+        url.searchParams.set('auto', 'format');
+        url.searchParams.set('fit', 'crop');
+        url.searchParams.set('w', '640');
+        url.searchParams.set('q', '65');
+      }
+
+      return url.href;
     } catch (error) {
       return DEFAULT_DISH_IMAGE;
     }

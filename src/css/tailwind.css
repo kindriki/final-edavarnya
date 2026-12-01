@@ -25,7 +25,7 @@
     --color-success: 27 67 50;
     --color-danger: 165 40 40;
     --page-width: 77.5rem;
-    --hero-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1440&q=75');
+    --hero-image: url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1280&q=60');
   }
 
   html {
@@ -37,12 +37,19 @@
     @apply min-h-screen bg-cream text-ink font-sans antialiased;
   }
 
-  button, a, input, select, textarea {
+  button,
+  a,
+  input,
+  select,
+  textarea {
     -webkit-tap-highlight-color: transparent;
   }
 
-  button:focus-visible, a:focus-visible, input:focus-visible,
-  select:focus-visible, textarea:focus-visible {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
     @apply outline outline-2 outline-offset-2 outline-gold;
   }
 
