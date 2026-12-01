@@ -1,5 +1,4 @@
-.git
-.github
+﻿.git
 node_modules
 npm-debug.log
 .DS_Store
@@ -12,6 +11,8 @@ deploy_result
 
 .env
 .env.*
+!.env.example
 deploy/certs
+!deploy/certs/.gitkeep
 **/*.pem
 **/*.key
