@@ -42,7 +42,7 @@ module.exports = {
         danger: 'rgb(var(--color-danger) / <alpha-value>)'
       },
       fontFamily: {
-        sans: ['Inter', 'Segoe UI', 'Arial', 'sans-serif'],
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Arial', 'sans-serif'],
         display: ['Georgia', 'Times New Roman', 'serif']
       },
       boxShadow: {

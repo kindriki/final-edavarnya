@@ -28,3 +28,7 @@ test-results/
 /deploy_result/**
 !/deploy_result/README.md
 !/deploy_result/.gitkeep
+
+# Local mkcert certificate and private key (never commit)
+/deploy/certs/*
+!/deploy/certs/.gitkeep

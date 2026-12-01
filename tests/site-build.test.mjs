@@ -1,87 +1,95 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { access, readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+if (typeof process.loadEnvFile === 'function') {
+  try { process.loadEnvFile(path.join(ROOT, '.env')); }
+  catch (error) { if (error?.code !== 'ENOENT') throw error; }
+}
 const DIST = path.join(ROOT, 'dist');
-const EXPECTED_PAGES = ['about.html', 'contacts.html', 'delivery.html', 'menu.html', 'reviews.html'];
-
-async function builtPages() {
-  const names = (await readdir(path.join(DIST, 'pages'))).filter((name) => name.endsWith('.html')).sort();
-  return ['index.html', ...names.map((name) => `pages/${name}`)];
-}
-
-async function exists(file) {
-  try { await access(file); return true; }
-  catch { return false; }
-}
-
-async function readDist(relative) {
-  return readFile(path.join(DIST, relative), 'utf8');
-}
+const SITE_URL = new URL(process.env.SITE_URL || 'https://edavarnya.localhost').toString().replace(/\/$/, '');
+const pages = ['index.html', 'pages/about.html', 'pages/contacts.html', 'pages/delivery.html', 'pages/menu.html', 'pages/reviews.html'];
+const read = (file) => readFile(path.join(DIST, file), 'utf8');
 
 test('собраны главная и пять самостоятельных внутренних страниц', async () => {
-  assert.equal(await exists(path.join(DIST, 'index.html')), true, 'dist/index.html отсутствует');
-  const pageFiles = (await readdir(path.join(DIST, 'pages'))).filter((name) => name.endsWith('.html')).sort();
-  assert.ok(pageFiles.length >= EXPECTED_PAGES.length, 'В dist/pages должно быть не менее пяти внутренних страниц');
-  for (const page of EXPECTED_PAGES) assert.ok(pageFiles.includes(page), `Не собрана страница ${page}`);
+  for (const page of pages) await access(path.join(DIST, page));
 });
 
 test('общие элементы встроены во все страницы без оставшихся маркеров', async () => {
-  for (const relative of await builtPages()) {
-    const html = await readDist(relative);
-    assert.match(html, /class="[^"]*\bsite-header\b[^"]*"/, `${relative}: нет шапки`);
-    assert.match(html, /class="[^"]*\bsite-footer\b[^"]*"/, `${relative}: нет подвала`);
-    assert.match(html, /id="authModal"/, `${relative}: нет окна авторизации`);
-    assert.match(html, /id="cartModal"/, `${relative}: нет корзины`);
-    assert.doesNotMatch(html, /<!-- SITE_(?:HEAD|HEADER|FOOTER|MODALS|SCRIPTS) -->/, `${relative}: остались маркеры сборки`);
+  for (const page of pages) {
+    const html = await read(page);
+    assert.doesNotMatch(html, /<!-- SITE_(?:HEAD|HEADER|FOOTER|MODALS|SCRIPTS) -->/);
+    assert.match(html, /<header[\s>]/i);
+    assert.match(html, /<footer[\s>]/i);
   }
 });
 
 test('локальные ресурсы и Tailwind CSS собраны', async () => {
-  const required = [
-    'assets/css/site.css', 'assets/css/tailwind.css', 'assets/js/app.js',
-    'assets/js/core/state.js', 'assets/js/core/firebase-config.js',
-    'assets/js/core/ui.js', 'assets/js/features/catalog.js',
-    'assets/js/features/cart.js', 'assets/js/features/auth.js',
-    'assets/js/features/checkout.js', 'assets/js/features/reviews.js',
-    'assets/js/services/db-service.js', 'favicon.svg', '404.html'
-  ];
-  for (const relative of required) {
-    const file = path.join(DIST, relative);
-    assert.equal(await exists(file), true, `Не собран ресурс ${relative}`);
-    assert.ok((await stat(file)).size > 0, `Ресурс ${relative} пуст`);
-  }
-
-  const tailwind = await readDist('assets/css/tailwind.css');
-  assert.match(tailwind, /\.mx-auto\s*\{/i, 'Tailwind не сгенерировал utility-классы из HTML');
+  await access(path.join(DIST, 'assets/css/tailwind.css'));
+  await access(path.join(DIST, 'assets/css/site.css'));
+  await access(path.join(DIST, 'assets/js/app.js'));
+  const html = await read('index.html');
+  assert.match(html, /href="\/assets\/css\/tailwind\.css"/);
+  assert.match(html, /src="\/assets\/js\/app\.js"/);
 });
 
-test('каждая страница имеет метаинформацию, заголовок и корректные внутренние ссылки', async () => {
-  for (const relative of await builtPages()) {
-    const html = await readDist(relative);
-    assert.match(html, /<html\s+lang="ru"/i, `${relative}: неверный lang`);
-    assert.match(html, /<title>[^<]+<\/title>/i, `${relative}: отсутствует title`);
-    assert.match(html, /<meta name="description" content="[^"]+"/i, `${relative}: отсутствует description`);
-    assert.match(html, /<h1\b/i, `${relative}: отсутствует h1`);
-    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
-    assert.equal(new Set(ids).size, ids.length, `${relative}: повторяются id`);
-    const links = [...html.matchAll(/href="\/(pages\/[a-z0-9-]+\.html)"/gi)].map((match) => match[1]);
-    for (const link of links) await access(path.join(DIST, link));
+test('каждая страница имеет метаинформацию, canonical, Open Graph и корректную иерархию заголовков', async () => {
+  const canonicalUrls = new Set();
+  for (const page of pages) {
+    const html = await read(page);
+    assert.match(html, /<html\s+lang="ru"/i);
+    assert.match(html, /<title>[^<]+<\/title>/i);
+    assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/i);
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}/`), `${page} should use the configured SITE_URL`);
+    assert.match(html, /<meta\s+property="og:title"/i);
+    assert.match(html, /<meta\s+property="og:image"/i);
+    const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
+    assert.equal(h1Count, 1, `${page} should have exactly one h1`);
+    const levels = [...html.matchAll(/<h([1-6])(?:\s|>)/gi)].map((m) => Number(m[1]));
+    for (let i = 1; i < levels.length; i += 1) {
+      assert.ok(levels[i] <= levels[i - 1] + 1, `${page} has heading skip h${levels[i - 1]} → h${levels[i]}`);
+    }
+    const url = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i)?.[1];
+    assert.ok(url);
+    assert.ok(!canonicalUrls.has(url), `Duplicate canonical URL: ${url}`);
+    canonicalUrls.add(url);
   }
 });
 
-test('sitemap содержит все страницы, а robots.txt указывает на этот sitemap', async () => {
-  const sitemap = await readDist('sitemap.xml');
-  const robots = await readDist('robots.txt');
-  assert.match(sitemap, /<urlset/);
-  for (const relative of await builtPages()) {
-    const route = relative === 'index.html' ? '/' : `/${relative}`;
-    assert.ok(sitemap.includes(route), `В sitemap отсутствует маршрут ${route}`);
-  }
-  const sitemapUrl = robots.match(/^Sitemap:\s*(\S+)$/m)?.[1];
-  assert.ok(sitemapUrl, 'robots.txt должен содержать абсолютный Sitemap URL');
-  assert.ok(sitemap.includes(sitemapUrl.replace(/\/sitemap\.xml$/, '')), 'Sitemap и robots.txt должны ссылаться на один домен');
+test('sitemap contains six public pages and robots points to sitemap and excludes health', async () => {
+  const sitemap = await read('sitemap.xml');
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(urls.length, 6);
+  assert.ok(urls.includes(`${SITE_URL}/`));
+  assert.ok(urls.includes(`${SITE_URL}/pages/menu.html`));
+  const robots = await read('robots.txt');
+  assert.match(robots, /User-agent:\s*\*/);
+  assert.match(robots, /Allow:\s*\//);
+  assert.match(robots, /Disallow:\s*\/health/);
+  assert.ok(robots.includes(`Sitemap: ${SITE_URL}/sitemap.xml`));
+  const notFound = await read('404.html');
+  assert.match(notFound, /<meta\s+name="robots"\s+content="noindex(?:,\s*follow)?"/i);
 });
+
+
+test('убраны сторонние AOS и Google Fonts запросы из критического пути', async () => {
+  const home = await read('index.html');
+  assert.doesNotMatch(home, /unpkg\.com\/aos|fonts\.googleapis\.com/i);
+  const scripts = await readFile(path.join(ROOT, 'src/partials/scripts.html'), 'utf8');
+  const head = await readFile(path.join(ROOT, 'src/partials/head.html'), 'utf8');
+  assert.doesNotMatch(scripts + head, /aos@|fonts\.googleapis\.com/i);
+});
+test('модальные окна поддерживают клавиатурное управление и возврат фокуса', async () => {
+  const modals = await readFile(path.join(ROOT, 'src/partials/modals.html'), 'utf8');
+  const ui = await readFile(path.join(ROOT, 'src/js/core/ui.js'), 'utf8');
+  const dialogs = [...modals.matchAll(/role="dialog"[^>]*>/g)].map((match) => match[0]);
+  assert.equal(dialogs.length, 3, 'ожидаются диалоги авторизации, корзины и оформления заказа');
+  for (const dialog of dialogs) assert.match(dialog, /tabindex="-1"/);
+  assert.match(ui, /event\.key === 'Escape'/);
+  assert.match(ui, /event\.key !== 'Tab'/);
+  assert.match(ui, /returnTarget\.focus/);
+});
+

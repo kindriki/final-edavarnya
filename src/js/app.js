@@ -70,7 +70,7 @@
   }
 
   function init() {
-    if (window.AOS) window.AOS.init({ duration: 650, easing: 'ease-out-cubic', once: true, offset: 70 });
+
     setActiveNavigation();
     updateCurrentYear();
 

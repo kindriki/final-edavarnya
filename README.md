@@ -37,16 +37,20 @@
 Открой терминал в корневой папке `edavarnya-project`:
 
 ```powershell
-npm ci
+npm ci --include=dev
 npm run check
 npm run build
 npm test
 npm run start
 ```
 
-Откройте `http://localhost:8081`.
+Статический preview-сервер будет доступен на `http://localhost:8081`. Это только быстрый локальный просмотр уже собранного `dist/`; для практических работ №18 и №19 используйте production-деплой через Docker по адресу `https://edavarnya.localhost`.
 
-Для режима разработки используйте `npm run dev`. Команда собирает страницы и стили, а затем запускает локальный сервер. После изменения исходников выполните `npm run build` повторно.
+Для режима разработки используйте `npm run dev`. Команда собирает страницы и стили, а затем запускает локальный сервер. После изменения исходников выполните `npm run build` повторно. Lighthouse-аудит по методичке на dev-сервере не проводите.
+
+## Полная инструкция по запуску Windows
+
+Подробный порядок установки Node.js, npm, зависимостей, mkcert, Firebase Authorized domains и Docker описан в [`docs/SETUP-WINDOWS.md`](docs/SETUP-WINDOWS.md). Общая последовательность выполнения практик — в [`docs/PRACTICALS-GUIDE.md`](docs/PRACTICALS-GUIDE.md).
 
 ## Команды проекта
 
@@ -87,7 +91,7 @@ edavarnya-project/
 └── package.json              # npm-команды и зависимости
 ```
 
-`dist/` создаётся командой сборки и намеренно не хранится в Git. `package-lock.json` хранит точное дерево зависимостей и входит в Git. Для повторяемой установки используйте `npm ci`; перед публикацией запускайте `npm run audit`. Проверка аудита также включена в CI. Docker самостоятельно формирует `dist/` внутри build-stage.
+`dist/` создаётся командой сборки и намеренно не хранится в Git. `package-lock.json` хранит точное дерево зависимостей и входит в Git. Для повторяемой установки используйте `npm ci --include=dev`; перед публикацией запускайте `npm run audit`. Проверка аудита также включена в CI. Docker самостоятельно формирует `dist/` внутри build-stage.
 
 ## Tailwind CSS
 
@@ -99,28 +103,23 @@ edavarnya-project/
 
 Используется Tailwind CSS **3.4.19** — последняя версия ветки 3.x, выбранная ради полноценной поддержки привычного JavaScript-конфига без режима совместимости Tailwind 4. CLI явно получает путь к `tailwind.config.js`, а content paths охватывают главную страницу, все страницы, partials и клиентские модули.
 
-## Docker
+## Docker и локальный HTTPS-деплой
+
+Подробная инструкция и чек-лист практического занятия №18 находятся в [`deploy/README.md`](deploy/README.md). Краткая подготовка на Windows:
 
 ```powershell
+winget install -e --id FiloSottile.mkcert
+# перезапустите PowerShell
+mkcert -install
+.\scripts\setup-local-certs.ps1
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 docker compose up --build -d
 docker compose ps
-docker compose logs -f web
 ```
 
-Сайт будет доступен по адресу `http://localhost:8081`.
+Локальный адрес: `https://edavarnya.localhost`. HTTP перенаправляется на HTTPS, а опубликованные порты ограничены `127.0.0.1`. Сертификаты не коммитятся. После добавления локального домена в Firebase Authentication → Authorized domains проверьте вход. Остановка: `docker compose down`.
 
-Остановка:
-
-```powershell
-docker compose down
-```
-
-Для production задайте реальный URL до сборки, чтобы sitemap не содержал `localhost`:
-
-```powershell
-$env:SITE_URL = "https://ваш-домен.ru"
-docker compose up --build -d
-```
+Состав сервисов, локальный TLS, CI и дополнительная публикация в GHCR описаны в `deploy/README.md`.
 
 ## Firebase
 
@@ -146,3 +145,14 @@ docker compose up --build -d
 ## Проверка зависимостей
 
 Для аудита установленных npm-зависимостей запустите `npm run audit`. Исправление совместимых уязвимых версий выполняется отдельно командой `npm run audit:fix`; после неё проверьте сборку и тесты.
+
+
+## Практические занятия №70–71, №18 и 79–80
+
+- Общая пошаговая инструкция: [`docs/PRACTICALS-GUIDE.md`](docs/PRACTICALS-GUIDE.md).
+- Windows-установка и локальный HTTPS-запуск: [`docs/SETUP-WINDOWS.md`](docs/SETUP-WINDOWS.md).
+- Деплой (занятия 76–78): [`deploy/README.md`](deploy/README.md).
+- SEO-каркас, метаданные, robots и sitemap: [`docs/seo/README.md`](docs/seo/README.md).
+- Полный чек-лист Lighthouse, Core Web Vitals, ручные проверки и таблицы для реальных замеров: [`docs/audit/README.md`](docs/audit/README.md).
+
+Скриншоты и HTML-отчёты нужно добавить после запуска Docker и проверок в Chrome/Edge. В шаблонах не используются вымышленные оценки Lighthouse.

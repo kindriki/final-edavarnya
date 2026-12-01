@@ -14,7 +14,10 @@ const REQUIRED_FILES = [
   'src/js/features/auth.js', 'src/js/features/cart.js', 'src/js/features/catalog.js',
   'src/js/features/checkout.js', 'src/js/features/reviews.js',
   'src/js/services/db-service.js', 'scripts/build.mjs', 'scripts/dev.mjs',
-  'scripts/clean.mjs', 'server/server.mjs', 'Dockerfile', 'compose.yaml'
+  'scripts/clean.mjs', 'scripts/setup-local-certs.ps1', 'server/server.mjs', 'Dockerfile', 'compose.yaml',
+  '.env.example', 'deploy/README.md', 'deploy/certs/.gitkeep', 'deploy/screenshots/README.md',
+  'docs/seo/README.md', 'docs/audit/README.md', 'docs/audit/reports/.gitkeep', 'docs/audit/screenshots/.gitkeep',
+  '.github/workflows/publish-ghcr.yml'
 ];
 const errors = [];
 
@@ -49,6 +52,8 @@ if (await exists('pages/index.html')) errors.push('Главная страниц
 
 const htmlFiles = ['index.html', ...pageFiles.map((name) => `pages/${name}`)];
 const pageIds = new Set();
+const pageTitles = new Set();
+const pageDescriptions = new Set();
 const pageRoutes = new Set(pageFiles.map((name) => `/pages/${name}`));
 for (const relative of htmlFiles) {
   const html = await readFile(path.join(ROOT, relative), 'utf8');
@@ -58,8 +63,23 @@ for (const relative of htmlFiles) {
   else pageIds.add(pageId);
 
   if (!/<html\s+lang="ru"/i.test(html)) errors.push(`${relative}: укажите lang="ru".`);
-  if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(`${relative}: отсутствует уникальный title.`);
-  if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(html)) errors.push(`${relative}: отсутствует meta description.`);
+  const titleValue = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+  if (!titleValue) errors.push(`${relative}: отсутствует title.`);
+  else if (pageTitles.has(titleValue)) errors.push(`${relative}: title должен быть уникальным (${titleValue}).`);
+  else pageTitles.add(titleValue);
+  const descriptionValue = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1]?.trim();
+  if (!descriptionValue) errors.push(`${relative}: отсутствует meta description.`);
+  else if (pageDescriptions.has(descriptionValue)) errors.push(`${relative}: description должен быть уникальным.`);
+  else pageDescriptions.add(descriptionValue);
+  const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
+  if (h1Count !== 1) errors.push(`${relative}: ожидается ровно один h1, найдено ${h1Count}.`);
+  const headingLevels = [...html.matchAll(/<h([1-6])(?:\s|>)/gi)].map((match) => Number(match[1]));
+  for (let index = 1; index < headingLevels.length; index += 1) {
+    if (headingLevels[index] > headingLevels[index - 1] + 1) {
+      errors.push(`${relative}: нарушена последовательность заголовков h${headingLevels[index - 1]} → h${headingLevels[index]}.`);
+      break;
+    }
+  }
   if (!/<main[\s>]/i.test(html)) errors.push(`${relative}: отсутствует основной блок main.`);
 
   for (const marker of ['SITE_HEAD', 'SITE_HEADER', 'SITE_FOOTER', 'SITE_MODALS', 'SITE_SCRIPTS']) {
@@ -93,6 +113,9 @@ if (lock.lockfileVersion !== 3 || lock.packages?.['']?.devDependencies?.tailwind
   || lock.packages?.['']?.engines?.npm !== packageJson.engines?.npm) {
   errors.push('package-lock.json должен соответствовать package.json, содержать lockfileVersion 3 и точную версию Tailwind CSS 3.4.19.');
 }
+if (packageJson.scripts?.['build:css'] !== 'node ./node_modules/tailwindcss/lib/cli.js -c ./tailwind.config.js -i ./src/css/tailwind.css -o ./dist/assets/css/tailwind.css --minify') {
+  errors.push('Tailwind CLI должен запускаться через Node.js напрямую для совместимости с Windows.');
+}
 if (packageJson.scripts?.audit !== 'npm audit --audit-level=moderate' || !packageJson.scripts?.['audit:fix']) {
   errors.push('В package.json должна быть команда npm audit с порогом moderate и команда npm run audit:fix.');
 }
@@ -112,6 +135,29 @@ for (const relative of styledFiles) {
   if (/(?:text|bg|border|from|to|via)-\[#[0-9a-f]{3,8}\]/i.test(source)) {
     errors.push(`${relative}: используйте общие цветовые токены вместо произвольных hex-цветов в utility-классах.`);
   }
+}
+const compose = await readFile(path.join(ROOT, 'compose.yaml'), 'utf8');
+if (!compose.includes('127.0.0.1:80:8080') || !compose.includes('127.0.0.1:443:8443')) {
+  errors.push('Compose должен публиковать HTTP/HTTPS только на loopback 127.0.0.1.');
+}
+if (!compose.includes('tls_cert') || !compose.includes('tls_key')) errors.push('Compose должен подключать сертификат и закрытый ключ как secrets.');
+const nginx = await readFile(path.join(ROOT, 'deploy/nginx/default.conf'), 'utf8');
+for (const fragment of ['listen 8080;', 'listen 8443 ssl;', 'ssl_certificate /run/secrets/tls_cert;', 'ssl_certificate_key /run/secrets/tls_key;', 'X-Robots-Tag "noindex, nofollow"']) {
+  if (!nginx.includes(fragment)) errors.push(`Nginx config должен содержать: ${fragment}`);
+}
+const dockerfile = await readFile(path.join(ROOT, 'Dockerfile'), 'utf8');
+if (!/FROM nginxinc\/nginx-unprivileged:/.test(dockerfile)) errors.push('Runtime image должен запускать Nginx от непривилегированного пользователя.');
+const dockerignore = await readFile(path.join(ROOT, '.dockerignore'), 'utf8');
+for (const item of ['.env', 'deploy/certs', '**/*.pem', '**/*.key']) {
+  if (!dockerignore.split(/\r?\n/).includes(item)) errors.push(`.dockerignore должен исключать ${item}.`);
+}
+const gitignore = await readFile(path.join(ROOT, '.gitignore'), 'utf8');
+if (!gitignore.includes('/deploy/certs/*')) errors.push('.gitignore должен исключать локальные TLS-сертификаты.');
+const ciWorkflow = await readFile(path.join(ROOT, '.github/workflows/ci.yml'), 'utf8');
+if (!ciWorkflow.includes('docker build') || !ciWorkflow.includes('npm run validate')) errors.push('CI должен валидировать проект и собирать Docker image.');
+const builder = await readFile(path.join(ROOT, 'scripts/build.mjs'), 'utf8');
+for (const fragment of ['rel="canonical"', 'og:title', 'og:description', 'og:image', 'Disallow: /health', 'Sitemap:']) {
+  if (!builder.includes(fragment)) errors.push(`Production-сборка должна генерировать SEO-элемент: ${fragment}`);
 }
 const tailwindInput = await readFile(path.join(ROOT, 'src/css/tailwind.css'), 'utf8');
 for (const directive of ['@tailwind base;', '@tailwind components;', '@tailwind utilities;']) {

@@ -27,7 +27,7 @@
         <div class="flex items-center justify-between gap-3"><span class="text-sm font-extrabold text-brand-dark">${escapeHtml(review.name || 'Гость')}</span><span class="text-xs text-ink-muted">${escapeHtml(date)}</span></div>
       </article>`;
     }).join('');
-    if (window.AOS) window.AOS.refresh();
+
   }
 
   async function load() {

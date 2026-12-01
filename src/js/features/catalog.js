@@ -1,6 +1,6 @@
 (() => {
   const state = window.SiteState;
-  const DEFAULT_DISH_IMAGE = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80';
+  const DEFAULT_DISH_IMAGE = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=720&q=72';
 
   function escapeHtml(value) {
     return String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -31,13 +31,13 @@
     return items;
   }
 
-  function cardMarkup(item) {
+  function cardMarkup(item, index = 0) {
     const id = String(item.id);
     const favorite = state.favoriteDishIds.has(id);
     return `
       <article class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-warm">
         <div class="relative overflow-hidden">
-          <img src="${escapeHtml(getExternalImage(item.imageUrl))}" alt="${escapeHtml(item.title)}" class="h-52 w-full bg-cream-200 object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy" onerror="this.onerror=null;this.src='${DEFAULT_DISH_IMAGE}'">
+          <img src="${escapeHtml(getExternalImage(item.imageUrl))}" alt="${escapeHtml(item.title || 'Блюдо')}" width="640" height="416" decoding="async" class="aspect-[640/416] h-52 w-full bg-cream-200 object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="${index === 0 ? 'eager' : 'lazy'}" fetchpriority="${index === 0 ? 'high' : 'auto'}" onerror="this.onerror=null;this.src='${DEFAULT_DISH_IMAGE}'">
           <span class="absolute bottom-3 left-3 rounded-full border border-white/70 bg-cream/95 px-3 py-1.5 text-[0.7rem] font-extrabold text-brand-dark shadow-sm">${escapeHtml(item.category || 'Домашняя кухня')}</span>
           <button class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/95 text-2xl leading-none text-brand shadow-md transition hover:scale-110 hover:bg-brand-light aria-pressed:animate-heart-pop" type="button" data-favorite="${escapeHtml(id)}" aria-label="${favorite ? 'Убрать из избранного' : 'Добавить в избранное'}" aria-pressed="${favorite}">${favorite ? '♥' : '♡'}</button>
         </div>
@@ -76,7 +76,7 @@
       grid.innerHTML = items.map(cardMarkup).join('');
     }
     updateFavoritesCounter();
-    if (window.AOS) window.AOS.refresh();
+
   }
 
   function renderFeatured() {

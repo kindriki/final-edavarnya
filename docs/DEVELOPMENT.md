@@ -3,7 +3,7 @@
 ## Быстрый старт
 
 ```powershell
-npm ci
+npm ci --include=dev
 npm run check
 npm run build
 npm run start

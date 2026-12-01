@@ -9,3 +9,9 @@ coverage
 playwright-report
 test-results
 deploy_result
+
+.env
+.env.*
+deploy/certs
+**/*.pem
+**/*.key
